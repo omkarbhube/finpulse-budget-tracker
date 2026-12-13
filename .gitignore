@@ -1,0 +1,35 @@
+# ---------- Maven / build output ----------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ---------- Logs & local run artifacts ----------
+*.log
+app-run.log
+build-test.log
+
+# ---------- IDE ----------
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.apt_generated
+
+# ---------- Tooling / IDE share artifacts ----------
+.trae/
+.trae-html-share-packages/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- H2 local database files (in-memory by default) ----------
+*.db
+*.mv.db
+*.trace.db
