@@ -57,52 +57,52 @@ relative to this file — click any of them to open it on GitHub.
 
 | File | Purpose |
 |------|---------|
-| [BudgetApplication.java](src/main/java/finpulse/BudgetApplication.java) | `@SpringBootApplication` entry point |
-| [config/AppConfig.java](src/main/java/finpulse/config/AppConfig.java) | `Clock` bean — deterministic dates |
-| [config/DataSeeder.java](src/main/java/finpulse/config/DataSeeder.java) | Demo-data `CommandLineRunner` |
-| [application.properties](src/main/resources/application.properties) | Port · H2 · JPA · H2 console |
+| [BudgetApplication.java](src/finpulse/BudgetApplication.java) | `@SpringBootApplication` entry point |
+| [config/AppConfig.java](src/finpulse/config/AppConfig.java) | `Clock` bean — deterministic dates |
+| [config/DataSeeder.java](src/finpulse/config/DataSeeder.java) | Demo-data `CommandLineRunner` |
+| [application.properties](resources/application.properties) | Port · H2 · JPA · H2 console |
 
 **🌐 Controllers — the REST API**
 
 | File | Endpoints |
 |------|-----------|
-| [AnalyticsController.java](src/main/java/finpulse/controller/AnalyticsController.java) | `GET /api/analytics/dashboard` |
-| [BudgetController.java](src/main/java/finpulse/controller/BudgetController.java) | `GET` · `PUT /api/budget` |
-| [ExpenseController.java](src/main/java/finpulse/controller/ExpenseController.java) | `GET` · `POST` · `DELETE /api/expenses` |
-| [SubscriptionController.java](src/main/java/finpulse/controller/SubscriptionController.java) | `GET` · `POST` · `PATCH` · `DELETE /api/subscriptions` |
+| [AnalyticsController.java](src/finpulse/controller/AnalyticsController.java) | `GET /api/analytics/dashboard` |
+| [BudgetController.java](src/finpulse/controller/BudgetController.java) | `GET` · `PUT /api/budget` |
+| [ExpenseController.java](src/finpulse/controller/ExpenseController.java) | `GET` · `POST` · `DELETE /api/expenses` |
+| [SubscriptionController.java](src/finpulse/controller/SubscriptionController.java) | `GET` · `POST` · `PATCH` · `DELETE /api/subscriptions` |
 
 **🧠 Services — business logic (⭐ start with AnalyticsService)**
 
 | File | Purpose |
 |------|---------|
-| [service/AnalyticsService.java](src/main/java/finpulse/service/AnalyticsService.java) | ⭐ The **3 engines**: health score · velocity · leaks |
-| [service/BudgetService.java](src/main/java/finpulse/service/BudgetService.java) | Budget + category-limit CRUD |
-| [service/ExpenseService.java](src/main/java/finpulse/service/ExpenseService.java) | Expense CRUD |
-| [service/SubscriptionService.java](src/main/java/finpulse/service/SubscriptionService.java) | Subscription CRUD + pause/resume |
-| [service/Months.java](src/main/java/finpulse/service/Months.java) | `yyyy-MM` / date parsing |
+| [service/AnalyticsService.java](src/finpulse/service/AnalyticsService.java) | ⭐ The **3 engines**: health score · velocity · leaks |
+| [service/BudgetService.java](src/finpulse/service/BudgetService.java) | Budget + category-limit CRUD |
+| [service/ExpenseService.java](src/finpulse/service/ExpenseService.java) | Expense CRUD |
+| [service/SubscriptionService.java](src/finpulse/service/SubscriptionService.java) | Subscription CRUD + pause/resume |
+| [service/Months.java](src/finpulse/service/Months.java) | `yyyy-MM` / date parsing |
 
 **🧱 Domain & data access**
 
 | Folder | Contents |
 |--------|----------|
-| [model/](src/main/java/finpulse/model) | Entities + enums (`MonthlyBudget`, `CategoryLimit`, `Expense`, `Subscription`) |
-| [repository/](src/main/java/finpulse/repository) | 4 Spring Data JPA interfaces |
-| [dto/](src/main/java/finpulse/dto) | 17 request/response records |
-| [exception/](src/main/java/finpulse/exception) | Global handler + custom exceptions |
+| [model/](src/finpulse/model) | Entities + enums (`MonthlyBudget`, `CategoryLimit`, `Expense`, `Subscription`) |
+| [repository/](src/finpulse/repository) | 4 Spring Data JPA interfaces |
+| [dto/](src/finpulse/dto) | 17 request/response records |
+| [exception/](src/finpulse/exception) | Global handler + custom exceptions |
 
 **🖥️ Frontend (served at `/`)**
 
 | File | Purpose |
 |------|---------|
-| [index.html](src/main/resources/static/index.html) | Dashboard markup |
-| [styles.css](src/main/resources/static/styles.css) | Tailwind + custom theme |
-| [app.js](src/main/resources/static/app.js) | Client logic + Chart.js rendering |
+| [index.html](resources/static/index.html) | Dashboard markup |
+| [styles.css](resources/static/styles.css) | Tailwind + custom theme |
+| [app.js](resources/static/app.js) | Client logic + Chart.js rendering |
 
 **✅ Tests**
 
 | File | Covers |
 |------|--------|
-| [AnalyticsServiceTest.java](src/test/java/finpulse/service/AnalyticsServiceTest.java) | Velocity · grades · month math · dashboard pipeline (11 tests) |
+| [AnalyticsServiceTest.java](test/finpulse/service/AnalyticsServiceTest.java) | Velocity · grades · month math · dashboard pipeline (11 tests) |
 
 ---
 
@@ -174,7 +174,7 @@ Enums expose a case-insensitive `from(String)` parser, so `"food"` and `"FOOD"` 
 
 ## 3. The Three Analysis Engines
 
-All three live in [`AnalyticsService`](src/main/java/finpulse/service/AnalyticsService.java)
+All three live in [`AnalyticsService`](src/finpulse/service/AnalyticsService.java)
 and are exposed together by `GET /api/analytics/dashboard`.
 
 ### 3.1 Budget Health Score (0–100)
@@ -335,7 +335,7 @@ That yields a demo **health score of 75 (HEALTHY)**.
 
 ## 6. Frontend Dashboard
 
-Served from `src/main/resources/static/`:
+Served from `resources/static/`:
 
 - **Top bar** — month selector (defaults to current month), *Add Expense*, *Add Subscription*, *Edit Budget*
 - **Hero row** — semicircular Chart.js gauge for the health score + 4 KPI cards
@@ -381,7 +381,7 @@ mvn spring-boot:run
 Then open **http://localhost:8080** in your browser.
 
 > The app uses port **8080**. If it is already occupied, free it or change
-> `server.port` in `src/main/resources/application.properties`.
+> `server.port` in `resources/application.properties`.
 
 ### Package as a runnable JAR
 
@@ -405,28 +405,35 @@ Password : (empty)
 ## 8. Project Layout
 
 ```
-finpulse/
+finpulse-budget-tracker/
 ├── pom.xml
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-└── src/
-    ├── main/
-    │   ├── java/finpulse/
-    │   │   ├── BudgetApplication.java
-    │   │   ├── config/        AppConfig · DataSeeder
-    │   │   ├── controller/    Analytics · Budget · Expense · Subscription
-    │   │   ├── dto/           request/response records
-    │   │   ├── exception/     handlers + custom exceptions
-    │   │   ├── model/         entities + enums
-    │   │   ├── repository/    Spring Data JPA interfaces
-    │   │   └── service/       AnalyticsService (3 engines) + CRUD services
-    │   └── resources/
-    │       ├── application.properties
-    │       └── static/        index.html · styles.css · app.js
-    └── test/java/finpulse/service/
-        └── AnalyticsServiceTest.java
+├── src/                      ← Java sources (package root: finpulse)
+│   └── finpulse/
+│       ├── BudgetApplication.java
+│       ├── config/           AppConfig · DataSeeder
+│       ├── controller/       Analytics · Budget · Expense · Subscription
+│       ├── dto/              request/response records
+│       ├── exception/        handlers + custom exceptions
+│       ├── model/            entities + enums
+│       ├── repository/       Spring Data JPA interfaces
+│       └── service/          AnalyticsService (3 engines) + CRUD services
+├── resources/                ← classpath resources
+│   ├── application.properties
+│   └── static/               index.html · styles.css · app.js
+└── test/                     ← Java test sources
+    └── finpulse/
+        └── service/
+            └── AnalyticsServiceTest.java
 ```
+
+> **Flat layout.** This project uses a flattened Maven directory layout so the files are only
+> a couple of clicks deep: Java sources under [`src/`](src), classpath resources under
+> [`resources/`](resources), tests under [`test/`](test). This is wired up in
+> [pom.xml](pom.xml) via `<sourceDirectory>`, `<testSourceDirectory>` and `<resources>`, and
+> it builds and runs exactly like a standard Maven project (`mvn test`, `mvn spring-boot:run`).
 
 ---
 

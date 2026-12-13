@@ -56,6 +56,16 @@
     </dependencies>
 
     <build>
+        <!-- Flat layout: Java sources live directly under src/, tests under test/,
+             classpath resources under resources/ (instead of Maven's deep
+             src/main/java + src/main/resources defaults). -->
+        <sourceDirectory>src</sourceDirectory>
+        <testSourceDirectory>test</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>resources</directory>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
