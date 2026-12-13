@@ -35,6 +35,7 @@ It ships with **three financial analysis engines** written in plain Java:
 
 ## 📑 Table of Contents
 
+- [Repository Map](#repository-map)
 - [Tech Stack](#1-tech-stack)
 - [Architecture](#2-architecture-clean-3-tier)
 - [The Three Analysis Engines](#3-the-three-analysis-engines)
@@ -44,6 +45,64 @@ It ships with **three financial analysis engines** written in plain Java:
 - [Setup & Run](#7-setup--run)
 - [Project Layout](#8-project-layout)
 - [License](#9-license)
+
+---
+
+## Repository Map
+
+Every source file, grouped so a reviewer can jump straight to what matters. Links are
+relative to this file — click any of them to open it on GitHub.
+
+**🚀 Entry point & configuration**
+
+| File | Purpose |
+|------|---------|
+| [BudgetApplication.java](src/main/java/finpulse/BudgetApplication.java) | `@SpringBootApplication` entry point |
+| [config/AppConfig.java](src/main/java/finpulse/config/AppConfig.java) | `Clock` bean — deterministic dates |
+| [config/DataSeeder.java](src/main/java/finpulse/config/DataSeeder.java) | Demo-data `CommandLineRunner` |
+| [application.properties](src/main/resources/application.properties) | Port · H2 · JPA · H2 console |
+
+**🌐 Controllers — the REST API**
+
+| File | Endpoints |
+|------|-----------|
+| [AnalyticsController.java](src/main/java/finpulse/controller/AnalyticsController.java) | `GET /api/analytics/dashboard` |
+| [BudgetController.java](src/main/java/finpulse/controller/BudgetController.java) | `GET` · `PUT /api/budget` |
+| [ExpenseController.java](src/main/java/finpulse/controller/ExpenseController.java) | `GET` · `POST` · `DELETE /api/expenses` |
+| [SubscriptionController.java](src/main/java/finpulse/controller/SubscriptionController.java) | `GET` · `POST` · `PATCH` · `DELETE /api/subscriptions` |
+
+**🧠 Services — business logic (⭐ start with AnalyticsService)**
+
+| File | Purpose |
+|------|---------|
+| [service/AnalyticsService.java](src/main/java/finpulse/service/AnalyticsService.java) | ⭐ The **3 engines**: health score · velocity · leaks |
+| [service/BudgetService.java](src/main/java/finpulse/service/BudgetService.java) | Budget + category-limit CRUD |
+| [service/ExpenseService.java](src/main/java/finpulse/service/ExpenseService.java) | Expense CRUD |
+| [service/SubscriptionService.java](src/main/java/finpulse/service/SubscriptionService.java) | Subscription CRUD + pause/resume |
+| [service/Months.java](src/main/java/finpulse/service/Months.java) | `yyyy-MM` / date parsing |
+
+**🧱 Domain & data access**
+
+| Folder | Contents |
+|--------|----------|
+| [model/](src/main/java/finpulse/model) | Entities + enums (`MonthlyBudget`, `CategoryLimit`, `Expense`, `Subscription`) |
+| [repository/](src/main/java/finpulse/repository) | 4 Spring Data JPA interfaces |
+| [dto/](src/main/java/finpulse/dto) | 17 request/response records |
+| [exception/](src/main/java/finpulse/exception) | Global handler + custom exceptions |
+
+**🖥️ Frontend (served at `/`)**
+
+| File | Purpose |
+|------|---------|
+| [index.html](src/main/resources/static/index.html) | Dashboard markup |
+| [styles.css](src/main/resources/static/styles.css) | Tailwind + custom theme |
+| [app.js](src/main/resources/static/app.js) | Client logic + Chart.js rendering |
+
+**✅ Tests**
+
+| File | Covers |
+|------|--------|
+| [AnalyticsServiceTest.java](src/test/java/finpulse/service/AnalyticsServiceTest.java) | Velocity · grades · month math · dashboard pipeline (11 tests) |
 
 ---
 
@@ -88,7 +147,7 @@ Browser (index.html + app.js + styles.css)
    H2 in-memory DB (create-drop per run)
 ```
 
-**Package root:** `com.finpulse.budget`
+**Package root:** `finpulse`
 
 - **controller** — thin HTTP layer, `@Valid` bean validation, correct status codes.
 - **service** — all business logic; `AnalyticsService` holds the three engines.
@@ -115,7 +174,7 @@ Enums expose a case-insensitive `from(String)` parser, so `"food"` and `"FOOD"` 
 
 ## 3. The Three Analysis Engines
 
-All three live in [`AnalyticsService`](src/main/java/com/finpulse/budget/service/AnalyticsService.java)
+All three live in [`AnalyticsService`](src/main/java/finpulse/service/AnalyticsService.java)
 and are exposed together by `GET /api/analytics/dashboard`.
 
 ### 3.1 Budget Health Score (0–100)
@@ -353,7 +412,7 @@ finpulse/
 ├── .gitignore
 └── src/
     ├── main/
-    │   ├── java/com/finpulse/budget/
+    │   ├── java/finpulse/
     │   │   ├── BudgetApplication.java
     │   │   ├── config/        AppConfig · DataSeeder
     │   │   ├── controller/    Analytics · Budget · Expense · Subscription
@@ -365,7 +424,7 @@ finpulse/
     │   └── resources/
     │       ├── application.properties
     │       └── static/        index.html · styles.css · app.js
-    └── test/java/com/finpulse/budget/service/
+    └── test/java/finpulse/service/
         └── AnalyticsServiceTest.java
 ```
 
